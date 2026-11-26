@@ -33,7 +33,7 @@ const ITEMS: Item[] = [
 
 export default function AareonSection() {
   return (
-    <section id="experience" className="px-5 sm:px-8 md:px-10 pt-10 pb-28 sm:pb-32 md:pb-40 flex flex-col items-center gap-12 sm:gap-16" style={{ background: '#0C0C0C' }}>
+    <section id="experience" className="px-5 sm:px-8 md:px-10 pt-24 sm:pt-32 md:pt-40 pb-28 sm:pb-32 md:pb-40 flex flex-col items-center gap-12 sm:gap-16" style={{ background: '#0C0C0C' }}>
       <div className="flex flex-col items-center gap-6 sm:gap-8">
         <FadeIn as="h2" y={40} className="hero-heading font-black uppercase leading-none tracking-tight text-center" style={{ fontSize: 'clamp(2.6rem, 10vw, 140px)' }}>
           {t("Avant l'IA", 'Before AI')}
