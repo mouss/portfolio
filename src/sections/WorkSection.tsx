@@ -1,7 +1,7 @@
-import { CalendarDays } from 'lucide-react'
 import FadeIn from '../components/FadeIn'
 import { ContactButton } from '../components/Buttons'
-import { CONTACT, AVAILABILITY } from '../config'
+import BookingButton from '../components/BookingButton'
+import { AVAILABILITY } from '../config'
 import { t, isEn } from '../i18n'
 
 const FORMATS_FR = [
@@ -74,11 +74,7 @@ export default function WorkSection() {
 
       <FadeIn delay={0.1} className="flex flex-wrap items-center justify-center gap-4">
         <ContactButton label={t('Parlons de votre projet', "Let's talk about your project")} />
-        {CONTACT.booking && (
-          <a href={CONTACT.booking} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-full border-2 border-[#0C0C0C] text-[#0C0C0C] font-medium uppercase tracking-widest px-6 py-3 text-xs sm:text-sm md:text-base hover:bg-[#0C0C0C]/5 transition-colors">
-            <CalendarDays className="w-4 h-4" /> {t('Réserver un appel', 'Book a call')}
-          </a>
-        )}
+        <BookingButton tone="light" />
       </FadeIn>
     </section>
   )

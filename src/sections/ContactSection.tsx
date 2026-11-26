@@ -1,6 +1,7 @@
-import { Linkedin, Mail, FileText, Github, CalendarDays, ExternalLink } from 'lucide-react'
+import { Linkedin, Mail, FileText, Github, ExternalLink } from 'lucide-react'
 import FadeIn from '../components/FadeIn'
 import { ContactButton } from '../components/Buttons'
+import BookingButton from '../components/BookingButton'
 import { CONTACT } from '../config'
 import { t, isEn } from '../i18n'
 
@@ -21,11 +22,7 @@ export default function ContactSection() {
       </FadeIn>
       <FadeIn delay={0.2} className="flex flex-wrap items-center justify-center gap-4">
         <ContactButton label={t("Écrivez-moi", "Email me")} />
-        {CONTACT.booking && (
-          <a href={CONTACT.booking} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-full border-2 border-[#D7E2EA] text-[#D7E2EA] font-medium uppercase tracking-widest px-6 py-3 text-xs sm:text-sm md:text-base hover:bg-[#D7E2EA]/10 transition-colors">
-            <CalendarDays className="w-4 h-4" /> {t('Réserver un appel', 'Book a call')}
-          </a>
-        )}
+        <BookingButton />
         <a href={CONTACT.linkedin} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-full border-2 border-[#D7E2EA] text-[#D7E2EA] font-medium uppercase tracking-widest px-6 py-3 text-xs sm:text-sm md:text-base hover:bg-[#D7E2EA]/10 transition-colors">
           <Linkedin className="w-4 h-4" /> LinkedIn
         </a>
