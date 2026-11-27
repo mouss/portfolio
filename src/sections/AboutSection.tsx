@@ -12,6 +12,12 @@ const TEXT_EN =
 
 const TEXT = t(TEXT_FR, TEXT_EN)
 
+const SOFT_SKILLS = [
+  t('Écoute et co-conception', 'Listening & co-design'),
+  t('Autonomie et sens du résultat', 'Autonomy & results-driven'),
+  t('Intégration rapide', 'Quick to onboard'),
+]
+
 export default function AboutSection() {
   return (
     <section id="about" className="relative min-h-screen flex items-center justify-center px-5 sm:px-8 md:px-10 py-20 overflow-hidden">
@@ -34,6 +40,15 @@ export default function AboutSection() {
             {t('À propos', 'About')}
           </FadeIn>
           <AnimatedText text={TEXT} className="text-[#D7E2EA] font-medium text-center leading-relaxed max-w-[600px]" style={{ fontSize: 'clamp(1rem, 2vw, 1.35rem)' }} />
+          <FadeIn delay={0.2} y={20}>
+            <ul aria-label={t('Savoir-être', 'Soft skills')} className="flex flex-wrap justify-center gap-3 max-w-[680px]">
+              {SOFT_SKILLS.map((skill) => (
+                <li key={skill} className="rounded-full border border-[#D7E2EA]/30 px-4 py-2 text-sm sm:text-base font-medium text-[#D7E2EA]">
+                  {skill}
+                </li>
+              ))}
+            </ul>
+          </FadeIn>
         </div>
         <ContactButton />
       </div>
