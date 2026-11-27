@@ -1,16 +1,17 @@
 import FadeIn from '../components/FadeIn'
 import { t, isEn } from '../i18n'
 
-type Item = { name: string; category: string; desc: string; metrics?: string[] }
+type Item = { name: string; category: string; desc: string; clients?: string; metrics?: string[] }
 
 const ITEMS: Item[] = [
   {
     name: t('App Proximité', 'Proximité field app'),
     category: t('Mobile · Application métier', 'Mobile · Business app'),
     desc: t(
-      "Application mobile de gestion des réclamations terrain, connectée à l'ERP : une saisie simplifiée et des interactions pensées pour la mobilité.",
-      'Mobile app for handling on-site complaints, connected to the ERP: simplified data entry and interactions designed for people on the move.',
+      "Application mobile pour les équipes de proximité des bailleurs sociaux : tableau de bord du patrimoine, création de réclamations avec photos sur les parties communes ou privatives, et synchronisation avec l'ERP pour éviter toute ressaisie.",
+      'Mobile app for social housing field teams: a property dashboard, complaints logged with photos for shared or private areas, and sync with the ERP so nothing is typed twice.',
     ),
+    clients: t('Utilisée notamment par Habitat Sud Atlantique', 'Used by Habitat Sud Atlantique, among others'),
     metrics: isEn ? ['−60% data-entry time', '3× faster handling', '500+ users'] : ['−60 % de temps de saisie', 'Traitement 3× plus rapide', '+500 utilisateurs'],
   },
   {
@@ -25,9 +26,10 @@ const ITEMS: Item[] = [
     name: t('Borne Locataire', 'Tenant kiosk'),
     category: t('Borne · Accessibilité', 'Kiosk · Accessibility'),
     desc: t(
-      'Borne en libre-service pour les locataires, pensée pour les personnes à mobilité réduite et les seniors : chaque démarche en 2 à 3 actions, pour plus d’autonomie et moins de passages en agence.',
-      'Self-service kiosk for tenants, designed for people with reduced mobility and seniors: every task in 2 to 3 steps, for more autonomy and fewer branch visits.',
+      'Borne en libre-service en agence : impression et scan de documents (quittances, attestations), paiement du loyer par carte bancaire, création et suivi de réclamations. Pensée pour les personnes à mobilité réduite et les seniors, chaque démarche se fait en 2 à 3 actions, pour lutter contre l’exclusion numérique et libérer du temps aux équipes.',
+      'Self-service kiosk in branch offices: print and scan documents (rent receipts, certificates), pay rent by card, log and track complaints. Designed for people with reduced mobility and seniors, every task takes 2 to 3 steps, to fight digital exclusion and free up staff time.',
     ),
+    clients: t('Déployée notamment chez Gennevilliers Habitat et Ophéa', 'Deployed at Gennevilliers Habitat and Ophéa, among others'),
   },
 ]
 
@@ -54,6 +56,7 @@ export default function AareonSection() {
             <span className="text-[#D7E2EA]/60 font-light uppercase tracking-widest text-xs sm:text-sm">{it.category}</span>
             <h3 className="text-[#D7E2EA] font-medium uppercase leading-tight" style={{ fontSize: 'clamp(1.1rem, 1.9vw, 1.7rem)' }}>{it.name}</h3>
             <p className="text-[#D7E2EA]/70 font-light leading-relaxed" style={{ fontSize: 'clamp(0.85rem, 1.15vw, 1.05rem)' }}>{it.desc}</p>
+            {it.clients && <p className="text-[#D7E2EA]/50 font-light italic text-xs sm:text-sm">{it.clients}</p>}
             {it.metrics && (
               <ul className="mt-auto flex flex-wrap gap-2 pt-2">
                 {it.metrics.map((m) => (
