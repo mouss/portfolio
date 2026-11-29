@@ -1,5 +1,5 @@
 import { useEffect, type ReactNode } from 'react'
-import { ArrowLeft, ArrowRight, Mail, CalendarDays, Users, Wallet, ListChecks, MessageSquare, Webhook, Linkedin, ShieldCheck, Sparkles } from 'lucide-react'
+import { ArrowLeft, ArrowRight, Mail, CalendarDays, Users, Wallet, ListChecks, MessageSquare, Webhook, Linkedin, ShieldCheck, Sparkles, Database, KeyRound, Lock, ServerCog } from 'lucide-react'
 import FadeIn from '../components/FadeIn'
 import ContactSection from '../sections/ContactSection'
 import { LangSwitch } from '../components/Buttons'
@@ -69,6 +69,13 @@ const DECISIONS = [
   { t: t("Un seul point d’entrée", "A single entry point"), d: t("L’utilisateur parle à Sophia, jamais aux outils. L’agent principal comprend l’intention et confie la demande au bon assistant spécialisé.", "The user talks to Sophia, never to the tools. The main agent understands the intent and hands the request to the right specialised assistant.") },
   { t: t("Des retours fiables", "Reliable results"), d: t("Chaque agent renvoie son résultat à l’application par un canal sécurisé. Il peut envoyer des données déjà rangées ou du texte libre, que l’IA transforme en fiches propres.", "Each agent sends its result back to the app through a secure channel. It can send structured data or free text, which the AI turns into clean records.") },
   { t: t("Des garde-fous réglables", "Adjustable guardrails"), d: t("Validation automatique ou confirmation avant chaque action, mode apprentissage à partir des corrections, notifications et résumé quotidien.", "Automatic approval or confirmation before each action, a learning mode based on corrections, notifications and a daily summary.") },
+]
+
+const RELIABILITY: { icon: ReactNode; k: string; t: string; d: string }[] = [
+  { icon: <Database className="w-5 h-5" />, k: "6 / 6", t: t("Row Level Security", "Row Level Security"), d: t("RLS activée sur les 6 tables des agents. Testé en ligne : sans connexion, la base refuse toute lecture.", "RLS enabled on all 6 agent tables. Tested live: without signing in, the database refuses every read.") },
+  { icon: <KeyRound className="w-5 h-5" />, k: "0", t: t("Clé exposée au navigateur", "Keys exposed to the browser"), d: t("Les clés des agents sont dans une table fermée au navigateur, lue uniquement par le serveur. La clé administrateur Supabase ne quitte jamais le serveur.", "Agent keys live in a table closed to the browser and read only by the server. The Supabase admin key never leaves the server.") },
+  { icon: <Lock className="w-5 h-5" />, k: t("Clé", "Key"), t: t("Échanges avec les agents protégés", "Protected agent exchanges"), d: t("Chaque appel des agents n8n vers l’application doit présenter la clé d’accès, comparée en temps constant ; sans elle, refus.", "Every call from the n8n agents to the app must present the access key, compared in constant time; without it, the call is refused.") },
+  { icon: <ServerCog className="w-5 h-5" />, k: t("Session", "Session"), t: t("Lectures réservées", "Restricted reads"), d: t("Emails, agenda, contacts, tâches et finances ne se lisent qu’avec une session utilisateur valide ou la clé des agents. Vérifié en ligne.", "Emails, calendar, contacts, tasks and finances can only be read with a valid user session or the agent key. Verified live.") },
 ]
 
 export default function SophiaPage() {
@@ -216,6 +223,30 @@ export default function SophiaPage() {
         </div>
       </section>
 
+      {/* Fiabilité */}
+      <section className="px-5 sm:px-8 md:px-10 py-20 sm:py-28 border-t border-[#D7E2EA]/10">
+        <div className="max-w-6xl mx-auto">
+          <SectionTitle kicker={t("04 · Sous le capot", "04 · Under the hood")} title={t("Des données personnelles bien gardées", "Personal data, well guarded")} />
+          <FadeIn delay={0.05}>
+            <p className="font-light leading-relaxed text-[#D7E2EA]/80 max-w-3xl mb-12" style={{ fontSize: 'clamp(1rem, 1.6vw, 1.25rem)' }}>
+              {t("Sophia manipule des emails, un agenda, des contacts et des dépenses. Voici comment l’accès à ces données est verrouillé, et ce qui a été vérifié en ligne.", "Sophia handles emails, a calendar, contacts and expenses. Here is how access to that data is locked down, and what was verified live.")}
+            </p>
+          </FadeIn>
+          <div className="grid sm:grid-cols-2 gap-4 sm:gap-5">
+            {RELIABILITY.map((r, i) => (
+              <FadeIn key={r.t} delay={i * 0.06} className="rounded-[24px] border border-[#D7E2EA]/15 bg-white/[0.03] p-6 flex flex-col gap-3">
+                <div className="flex items-center justify-between">
+                  <span className="w-10 h-10 rounded-xl flex items-center justify-center bg-[#B600A8]/15 text-[#ff9ae8]">{r.icon}</span>
+                  <span className="hero-heading font-black text-2xl sm:text-3xl">{r.k}</span>
+                </div>
+                <h3 className="font-medium uppercase">{r.t}</h3>
+                <p className="font-light text-sm leading-relaxed text-[#D7E2EA]/70">{r.d}</p>
+              </FadeIn>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* Extension */}
       <section className="px-5 sm:px-8 md:px-10 py-20 sm:py-24 border-t border-[#D7E2EA]/10">
         <div className="max-w-6xl mx-auto grid md:grid-cols-[auto_1fr] gap-6 md:gap-10 items-center">
@@ -223,7 +254,7 @@ export default function SophiaPage() {
             <Linkedin className="w-7 h-7" />
           </FadeIn>
           <FadeIn delay={0.1}>
-            <span className="uppercase tracking-widest text-xs sm:text-sm font-light text-[#D7E2EA]/60">{t("04 · Projet suivant", "04 · Next project")}</span>
+            <span className="uppercase tracking-widest text-xs sm:text-sm font-light text-[#D7E2EA]/60">{t("05 · Projet suivant", "05 · Next project")}</span>
             <h3 className="font-medium uppercase mt-2 mb-3" style={{ fontSize: 'clamp(1.3rem, 2.6vw, 2.2rem)' }}>{t("Agent LinkedIn IA", "AI LinkedIn Agent")}</h3>
             <p className="font-light leading-relaxed text-[#D7E2EA]/70 max-w-3xl">
               {t("Une application indépendante, conçue après Sophia : un copilote marketing qui crée et programme les publications LinkedIn, repère des prospects, prépare des campagnes et analyse les résultats, avec une validation humaine avant chaque action importante.", "A standalone app built after Sophia: a marketing copilot that writes and schedules LinkedIn posts, finds prospects, prepares campaigns and analyses results, with human approval before every important action.")}
@@ -239,7 +270,7 @@ export default function SophiaPage() {
       <section className="px-5 sm:px-8 md:px-10 py-20 sm:py-28">
         <div className="max-w-4xl mx-auto text-center">
           <FadeIn className="uppercase tracking-widest text-xs sm:text-sm font-light text-[#D7E2EA]/60 mb-6 inline-flex items-center gap-2">
-            <Sparkles className="w-4 h-4" /> {t("05 · Ce que le projet m’a appris", "05 · What the project taught me")}
+            <Sparkles className="w-4 h-4" /> {t("06 · Ce que le projet m’a appris", "06 · What the project taught me")}
           </FadeIn>
           <FadeIn delay={0.1}>
             <p className="font-medium leading-snug" style={{ fontSize: 'clamp(1.3rem, 3vw, 2.3rem)' }}>

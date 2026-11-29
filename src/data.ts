@@ -36,7 +36,7 @@ export const PROJECTS: Project[] = [
   {
     name: t("Agent LinkedIn IA", "AI LinkedIn Agent"),
     category: t("Lumio Digital · Copilote marketing", "Lumio Digital · Marketing copilot"),
-    reliability: t("Humain dans la boucle : aucune publication ni prise de contact sans validation explicite.", "Human in the loop: nothing is published and no prospect is contacted without explicit approval."),
+    reliability: t("1 656 tests automatisés, Row Level Security sur les 31 tables, échanges signés HMAC, secrets hors du code. Aucune publication ni prise de contact sans validation explicite.", "1,656 automated tests, Row Level Security on all 31 tables, HMAC-signed exchanges, secrets kept out of the code. Nothing is published and no prospect is contacted without explicit approval."),
     description:
       t("Un copilote marketing qui gère toute une présence LinkedIn depuis une seule interface : créer et programmer des publications, trouver des prospects correspondant à une cible, préparer une campagne et analyser les résultats. On lui parle en langage naturel, et chaque action importante attend une validation humaine.", "A marketing copilot that runs an entire LinkedIn presence from a single interface: write and schedule posts, find prospects that match a target profile, prepare a campaign and analyse the results. You talk to it in plain language, and every important action waits for human approval."),
     tags: isEn ? ['AI agent', 'Content & prospecting', 'Human approval', 'Results analysis'] : ['Agent IA', 'Contenu & prospection', 'Validation humaine', 'Analyse des résultats'],
@@ -49,6 +49,7 @@ export const PROJECTS: Project[] = [
   {
     name: 'Lumisca',
     category: t("SaaS en production", "Live SaaS"),
+    reliability: t("178 tests automatisés dont 52 d'isolation entre salons, 214 règles RLS, secrets côté serveur, mots de passe divulgués refusés à l'inscription.", "178 automated tests including 52 for isolation between salons, 214 RLS policies, server-side secrets, leaked passwords rejected at sign-up."),
     description:
       t("SaaS de réservation sans commission pour salons de beauté, conçu et lancé seul, toujours en ligne. Relance automatique des clients inactifs et avis Google automatisés. Ce que j'en ai retenu : l'acquisition est plus dure que la technique.", "Commission-free booking SaaS for beauty salons, designed and launched on my own, still live. Automatic win-back of inactive clients and automated Google review requests. My main takeaway: acquisition is harder than the tech."),
     tags: ['SaaS', t("Produit", "Product"), 'React · Supabase', t("0 % de commission", "0% commission")],

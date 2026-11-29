@@ -1,5 +1,5 @@
 import { useEffect, useState, type ReactNode } from 'react'
-import { ArrowLeft, ArrowUpRight, Check, X, Star, RotateCcw, BarChart3 } from 'lucide-react'
+import { ArrowLeft, ArrowUpRight, Check, X, Star, RotateCcw, BarChart3, FlaskConical, Database, GitBranch, KeyRound, Clock, ShieldCheck } from 'lucide-react'
 import FadeIn from '../components/FadeIn'
 import { MockPanel, type MockKind } from '../components/Visuals'
 import ContactSection from '../sections/ContactSection'
@@ -98,6 +98,15 @@ const ACQ = [
   { t: t("SEO par métier", "SEO by trade"), d: t("Des pages dédiées aux coiffeurs, barbers, instituts, ongleries et à la réduction des no-shows, pour capter les recherches de chaque métier.", "Dedicated pages for hair salons, barbers, beauty and nail salons, and for reducing no-shows, to capture each trade’s searches.") },
   { t: t("Comparatif et calculateur", "Comparison and calculator"), d: t("Une page qui compare Lumisca aux autres solutions et un calculateur qui chiffre en 10 secondes ce que le salon économise.", "A page comparing Lumisca with other solutions, and a calculator that shows in 10 seconds how much the salon saves.") },
   { t: t("Essai sans friction", "Frictionless trial"), d: t("Un salon de démonstration à tester, 14 jours d’essai sans carte bancaire et la migration des données offerte.", "A demo salon to try, a 14-day trial with no credit card, and free data migration.") },
+]
+
+const RELIABILITY: { icon: ReactNode; k: string; t: string; d: string }[] = [
+  { icon: <FlaskConical className="w-5 h-5" />, k: "178", t: t("Tests automatisés", "Automated tests"), d: t("178 tests, tous au vert, dont 52 qui vérifient qu’un salon ne voit jamais les données d’un autre salon.", "178 tests, all passing, including 52 that check a salon never sees another salon’s data.") },
+  { icon: <Database className="w-5 h-5" />, k: "214", t: t("Règles RLS", "RLS policies"), d: t("214 règles de Row Level Security sur la base Supabase. Testé en ligne sans connexion : aucune donnée de salon ou de client n’est lisible, seuls les tarifs publics le sont.", "214 Row Level Security policies on the Supabase database. Tested live without signing in: no salon or client data is readable, only the public pricing.") },
+  { icon: <GitBranch className="w-5 h-5" />, k: "197", t: t("Migrations versionnées", "Versioned migrations"), d: t("197 migrations de base de données versionnées : chaque évolution du schéma est traçable.", "197 versioned database migrations: every schema change is traceable.") },
+  { icon: <KeyRound className="w-5 h-5" />, k: t("Serveur", "Server"), t: t("Secrets côté serveur", "Server-side secrets"), d: t("Clés Mollie, Resend et Google stockées comme secrets des fonctions serveur. Le navigateur n’a que la clé publique ; la table des secrets des salons lui est fermée.", "Mollie, Resend and Google keys are stored as server function secrets. The browser only gets the public key; the salons’ secrets table is closed to it.") },
+  { icon: <Clock className="w-5 h-5" />, k: "10", t: t("Tâches planifiées protégées", "Protected scheduled jobs"), d: t("Rappels, relances et résumés automatiques : les 10 fonctions planifiées exigent un secret pour s’exécuter.", "Reminders, win-back emails and summaries: the 10 scheduled functions require a secret to run.") },
+  { icon: <ShieldCheck className="w-5 h-5" />, k: "HIBP", t: t("Mots de passe divulgués refusés", "Leaked passwords rejected"), d: t("À l’inscription, le mot de passe est comparé à la base Have I Been Pwned sans jamais être envoyé (seuls 5 caractères de son empreinte partent).", "At sign-up, the password is checked against Have I Been Pwned without ever being sent (only 5 characters of its hash leave the device).") },
 ]
 
 export default function LumiscaPage() {
@@ -312,10 +321,34 @@ export default function LumiscaPage() {
         </div>
       </section>
 
+      {/* Fiabilité */}
+      <section className="px-5 sm:px-8 md:px-10 py-20 sm:py-28 border-t border-[#D7E2EA]/10">
+        <div className="max-w-6xl mx-auto">
+          <SectionTitle kicker={t("06 · Sous le capot", "06 · Under the hood")} title={t("Construit pour tenir en production", "Built to hold up in production")} />
+          <FadeIn delay={0.05}>
+            <p className="font-light leading-relaxed text-[#D7E2EA]/80 max-w-3xl mb-12" style={{ fontSize: 'clamp(1rem, 1.6vw, 1.25rem)' }}>
+              {t("Un SaaS qui gère les rendez-vous et les paiements de plusieurs salons doit cloisonner leurs données sans faille. Voici ce qui est vérifiable dans le code et en ligne.", "A SaaS handling bookings and payments for several salons has to keep their data strictly apart. Here is what can be verified in the code and live.")}
+            </p>
+          </FadeIn>
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
+            {RELIABILITY.map((r, i) => (
+              <FadeIn key={r.t} delay={i * 0.06} className="rounded-[24px] border border-[#D7E2EA]/15 bg-white/[0.03] p-6 flex flex-col gap-3">
+                <div className="flex items-center justify-between">
+                  <span className="w-10 h-10 rounded-xl flex items-center justify-center bg-[#B600A8]/15 text-[#ff9ae8]">{r.icon}</span>
+                  <span className="hero-heading font-black text-2xl sm:text-3xl">{r.k}</span>
+                </div>
+                <h3 className="font-medium uppercase">{r.t}</h3>
+                <p className="font-light text-sm leading-relaxed text-[#D7E2EA]/70">{r.d}</p>
+              </FadeIn>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* Leçon */}
       <section className="px-5 sm:px-8 md:px-10 py-20 sm:py-28">
         <div className="max-w-4xl mx-auto text-center">
-          <FadeIn className="uppercase tracking-widest text-xs sm:text-sm font-light text-[#D7E2EA]/60 mb-6">{t("06 · Ce que j’en retiens", "06 · My takeaway")}</FadeIn>
+          <FadeIn className="uppercase tracking-widest text-xs sm:text-sm font-light text-[#D7E2EA]/60 mb-6">{t("07 · Ce que j’en retiens", "07 · My takeaway")}</FadeIn>
           <FadeIn delay={0.1}>
             <p className="font-medium leading-snug" style={{ fontSize: 'clamp(1.4rem, 3.4vw, 2.6rem)' }}>
               {isEn

@@ -1,5 +1,5 @@
 import { useEffect, type ReactNode } from 'react'
-import { ArrowLeft, ArrowRight, Sparkles, MessageSquare, FileText, CalendarDays, Rocket, BarChart3, PenLine, ShieldCheck, LayoutGrid, Bot } from 'lucide-react'
+import { ArrowLeft, ArrowRight, Sparkles, MessageSquare, FileText, CalendarDays, Rocket, BarChart3, PenLine, ShieldCheck, LayoutGrid, Bot, FlaskConical, Database, KeyRound, Lock, GitBranch } from 'lucide-react'
 import FadeIn from '../components/FadeIn'
 import ContactSection from '../sections/ContactSection'
 import { LangSwitch } from '../components/Buttons'
@@ -65,6 +65,15 @@ const DECISIONS = [
   { icon: <LayoutGrid className="w-5 h-5" />, t: t("Une interface classique", "A classic interface"), d: t("Chaque fonctionnalité reste accessible à la main, pour garder le contrôle et comprendre ce qui se passe.", "Every feature stays available by hand, so you keep control and understand what is happening.") },
   { icon: <Bot className="w-5 h-5" />, t: t("Un agent qui orchestre", "An orchestrating agent"), d: t("L’agent comprend un objectif, planifie les actions et mobilise les bons outils pour les réaliser.", "The agent understands a goal, plans the actions and uses the right tools to carry them out.") },
   { icon: <ShieldCheck className="w-5 h-5" />, t: t("L’humain valide", "The human approves"), d: t("Chaque action importante est soumise à validation : l’automatisation ne passe jamais devant le contrôle.", "Every important action requires approval: automation never overrides control.") },
+]
+
+const RELIABILITY: { icon: ReactNode; k: string; t: string; d: string }[] = [
+  { icon: <FlaskConical className="w-5 h-5" />, k: "1 656", t: t("Tests automatisés", "Automated tests"), d: t("Droits d’accès, frontières de sécurité, signature des échanges : 1 656 tests, tous au vert, plus une vérification TypeScript stricte.", "Access rights, security boundaries, signed exchanges: 1,656 tests, all passing, plus a strict TypeScript check.") },
+  { icon: <Database className="w-5 h-5" />, k: "31 / 31", t: t("Row Level Security", "Row Level Security"), d: t("RLS activée sur les 31 tables Supabase. Chaque utilisateur ne lit que ses propres données (auth.uid() = user_id) ; les 14 tables internes sont fermées côté client par défaut.", "RLS enabled on all 31 Supabase tables. Each user only reads their own data (auth.uid() = user_id); the 14 internal tables are closed to the client by default.") },
+  { icon: <GitBranch className="w-5 h-5" />, k: "33", t: t("Schéma versionné", "Versioned schema"), d: t("33 migrations de base de données versionnées, appliquées dans l’ordre : chaque évolution du schéma est traçable.", "33 versioned database migrations, applied in order: every schema change is traceable.") },
+  { icon: <Lock className="w-5 h-5" />, k: "HMAC", t: t("Échanges signés", "Signed exchanges"), d: t("Les appels entre l’application et n8n sont signés (HMAC), valables 5 minutes et protégés contre le rejeu ; les tâches planifiées exigent un secret.", "Calls between the app and n8n are signed (HMAC), valid for 5 minutes and protected against replay; scheduled jobs require a secret.") },
+  { icon: <KeyRound className="w-5 h-5" />, k: ".env", t: t("Secrets hors du code", "Secrets out of the code"), d: t("Clés dans un fichier d’environnement non versionné, modèle .env.example fourni ; la clé serveur Supabase ne quitte jamais le serveur.", "Keys live in an unversioned environment file, with a .env.example template; the Supabase server key never leaves the server.") },
+  { icon: <ShieldCheck className="w-5 h-5" />, k: "0", t: t("Action sans validation", "Unapproved actions"), d: t("Aucune publication ni prise de contact ne part sans validation explicite de l’utilisateur.", "No post is published and no prospect is contacted without the user’s explicit approval.") },
 ]
 
 export default function LinkedInPage() {
@@ -201,11 +210,35 @@ export default function LinkedInPage() {
         </div>
       </section>
 
+      {/* Fiabilité */}
+      <section className="px-5 sm:px-8 md:px-10 py-20 sm:py-28 border-t border-[#D7E2EA]/10">
+        <div className="max-w-6xl mx-auto">
+          <SectionTitle kicker={t("04 · Sous le capot", "04 · Under the hood")} title={t("Construit pour tenir en production", "Built to hold up in production")} />
+          <FadeIn delay={0.05}>
+            <p className="font-light leading-relaxed text-[#D7E2EA]/80 max-w-3xl mb-12" style={{ fontSize: 'clamp(1rem, 1.6vw, 1.25rem)' }}>
+              {t("Un agent qui agit sur un compte LinkedIn doit être fiable avant d’être impressionnant. Voici ce qui est vérifiable dans le code et la base de données.", "An agent acting on a LinkedIn account has to be reliable before it is impressive. Here is what can be verified in the code and the database.")}
+            </p>
+          </FadeIn>
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
+            {RELIABILITY.map((r, i) => (
+              <FadeIn key={r.t} delay={i * 0.06} className="rounded-[24px] border border-[#D7E2EA]/15 bg-white/[0.03] p-6 flex flex-col gap-3">
+                <div className="flex items-center justify-between">
+                  <span className="w-10 h-10 rounded-xl flex items-center justify-center bg-[#B600A8]/15 text-[#ff9ae8]">{r.icon}</span>
+                  <span className="hero-heading font-black text-2xl sm:text-3xl">{r.k}</span>
+                </div>
+                <h3 className="font-medium uppercase">{r.t}</h3>
+                <p className="font-light text-sm leading-relaxed text-[#D7E2EA]/70">{r.d}</p>
+              </FadeIn>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* Ambition */}
       <section className="px-5 sm:px-8 md:px-10 py-20 sm:py-28 border-t border-[#D7E2EA]/10">
         <div className="max-w-4xl mx-auto text-center">
           <FadeIn className="uppercase tracking-widest text-xs sm:text-sm font-light text-[#D7E2EA]/60 mb-6 inline-flex items-center gap-2">
-            <Sparkles className="w-4 h-4" /> {t("04 · L’ambition", "04 · The ambition")}
+            <Sparkles className="w-4 h-4" /> {t("05 · L’ambition", "05 · The ambition")}
           </FadeIn>
           <FadeIn delay={0.1}>
             <p className="font-medium leading-snug" style={{ fontSize: 'clamp(1.3rem, 3vw, 2.3rem)' }}>
