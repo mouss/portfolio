@@ -39,7 +39,7 @@ export default function WorkSection() {
       </FadeIn>
       <FadeIn delay={0.1} className="flex justify-center mb-16 sm:mb-20">
         <p className="text-[#0C0C0C]/70 font-light text-center uppercase tracking-wider" style={{ fontSize: 'clamp(0.8rem, 1.4vw, 1.1rem)' }}>
-          {t(`Freelance · Sur site en Île-de-France ou à distance · ${AVAILABILITY.fr}`, `Freelance · On site in the Paris area or remote · ${AVAILABILITY.en}`)}
+          {t(`Sur site en Île-de-France ou à distance · ${AVAILABILITY.fr}`, `On site in the Paris area or remote · ${AVAILABILITY.en}`)}
         </p>
       </FadeIn>
 

@@ -14,9 +14,9 @@ export default function ContactSection() {
       <FadeIn delay={0.1}>
         <p className="text-[#D7E2EA] font-light text-center leading-relaxed max-w-[620px]" style={{ fontSize: 'clamp(1rem, 2vw, 1.35rem)' }}>
           {isEn ? (
-            <>I'm available as a <span className="font-medium">freelance AI Product Builder</span> in the Paris area (Île-de-France). Got a product to build, or processes to make smarter? Let's talk. I reply within two working days.</>
+            <>I'm available as an <span className="font-medium">AI Product Builder</span> in the Paris area (Île-de-France). Got a product to build, or processes to make smarter? Let's talk. I reply within two working days.</>
           ) : (
-            <>Je suis disponible en <span className="font-medium">freelance comme Product Builder IA</span> en Île-de-France. Vous avez un produit à construire, ou des process à rendre plus intelligents ? Parlons-en. Je réponds sous deux jours ouvrés.</>
+            <>Je suis disponible comme <span className="font-medium">Product Builder IA</span> en Île-de-France. Vous avez un produit à construire, ou des process à rendre plus intelligents ? Parlons-en. Je réponds sous deux jours ouvrés.</>
           )}
         </p>
       </FadeIn>

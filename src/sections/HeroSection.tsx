@@ -36,8 +36,8 @@ export default function HeroSection() {
         <FadeIn delay={0.35} y={20} className="flex flex-col items-start gap-3">
           <span className="inline-flex items-center gap-2 rounded-full border border-[#D7E2EA]/30 bg-[#0C0C0C]/60 backdrop-blur px-3 py-1 text-[#D7E2EA] uppercase tracking-wider text-[10px] sm:text-xs md:text-sm">
             <span className="w-2 h-2 rounded-full bg-emerald-400 shrink-0" aria-hidden="true" />
-            <span className="sm:hidden">{t('Freelance · IDF · Janv. 2027', 'Freelance · Paris · Jan 2027')}</span>
-            <span className="hidden sm:inline">{t(`Freelance · Île-de-France · ${AVAILABILITY.fr}`, `Freelance · Paris area · ${AVAILABILITY.en}`)}</span>
+            <span className="sm:hidden">{t('Île-de-France · Janv. 2027', 'Paris area · Jan 2027')}</span>
+            <span className="hidden sm:inline">{t(`Île-de-France · ${AVAILABILITY.fr}`, `Paris area · ${AVAILABILITY.en}`)}</span>
           </span>
           <p className="text-[#D7E2EA] font-light uppercase tracking-wide leading-snug max-w-[190px] sm:max-w-[260px] md:max-w-[340px]" style={{ fontSize: 'clamp(0.7rem, 1.25vw, 1.3rem)' }}>
             {t("Product builder IA. 10 ans d'applications métier. J'automatise les tâches répétitives des PME avec des agents IA et des workflows n8n fiables.", "AI product builder. 10 years of business software. I automate SMEs' repetitive work with reliable AI agents and n8n workflows.")}
