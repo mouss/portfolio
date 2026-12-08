@@ -21,6 +21,17 @@ export type Project = {
 
 export const PROJECTS: Project[] = [
   {
+    name: t("Agent Devis IA", "AI Quoting Agent"),
+    category: t("Mission client · Imprimerie (PME)", "Client project · Print shop (SME)"),
+    reliability: t("Rejoué sur 50 vrais mails avant la mise en service, puis pilote en lecture seule. Jamais de prix sous le coût de revient, et aucun envoi sans validation du dirigeant.", "Replayed on 50 real emails before go-live, then a read-only pilot. Never a price below cost, and nothing is sent without the owner’s approval."),
+    description:
+      t("Un agent IA qui lit les demandes de devis reçues par mail, les chiffre à partir de l'historique de l'imprimerie et du marché, puis rédige un brouillon que le dirigeant valide. Temps de chiffrage divisé par 4 : 5 minutes par devis contre 20 avant.", "An AI agent that reads quote requests received by email, prices them from the print shop's history and the market, then drafts a reply for the owner to approve. Quoting time divided by 4: 5 minutes per quote instead of 20."),
+    tags: ['n8n', 'RAG · pgvector', 'Mistral', t("Validation humaine", "Human approval")],
+    link: '/projets/agent-devis',
+    mocks: ['flow', 'rag', 'quote'],
+    mockLabels: isEn ? ['Email → quote', 'Business memory', 'Draft to approve'] : ['Mail → devis', 'Mémoire métier', 'Brouillon à valider'],
+  },
+  {
     name: t("Sophia — assistante multi-agents", "Sophia — multi-agent assistant"),
     category: t("Produit interne Lumio Digital · Agents IA", "Lumio Digital internal product · AI agents"),
     reliability: t("Garde-fous réglables : validation automatique ou confirmation avant chaque action. Retours des agents par un canal sécurisé protégé par une clé d'accès, résumé quotidien.", "Adjustable guardrails: automatic approval or confirmation before each action. Agent results return through a secure, key-protected channel, with a daily summary."),

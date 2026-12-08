@@ -1,6 +1,6 @@
 // Visuels générés en CSS/SVG — remplaçables par de vraies captures d'écran.
 import type { CSSProperties } from 'react'
-import { t } from '../i18n'
+import { t, isEn } from '../i18n'
 
 const C = { ink: '#D7E2EA', mute: 'rgba(215,226,234,0.35)', line: 'rgba(215,226,234,0.18)' }
 
@@ -59,7 +59,7 @@ export function Capsule({ className }: { className?: string }) {
 }
 
 /* ── Mini-maquettes (marquee + cartes projets) ──────────────── */
-export type MockKind = 'flow' | 'chat' | 'dashboard' | 'rag' | 'code' | 'wire' | 'mobile' | 'calendar'
+export type MockKind = 'flow' | 'chat' | 'dashboard' | 'rag' | 'code' | 'wire' | 'mobile' | 'calendar' | 'quote'
 
 function Flow() {
   const nodes = [[30, 60], [130, 30], [130, 95], [235, 60], [335, 30], [335, 95]]
@@ -170,7 +170,35 @@ function Calendar() {
   )
 }
 
-const MAP: Record<MockKind, () => JSX.Element> = { flow: Flow, chat: Chat, dashboard: Dashboard, rag: Rag, code: Code, wire: Wire, mobile: Mobile, calendar: Calendar }
+function Quote() {
+  const rows = isEn
+    ? [['Flyers A5 · 135 g', '1,000'], ['Double-sided', ''], ['Market (Print.com)', '']]
+    : [['Flyers A5 · 135 g', '1 000 ex.'], ['Recto/verso', ''], ['Marché (Print.com)', '']]
+  const bars = [[70, 'Votre prix', 'Your price'], [86, 'Marché', 'Market'], [42, 'Coût', 'Cost']] as const
+  return (
+    <div className="w-full flex gap-3 px-2">
+      <div className="flex flex-col gap-1.5 w-1/2">
+        {rows.map(([a, b]) => (
+          <div key={a} className="rounded-xl px-2 py-1.5 flex justify-between gap-2" style={{ background: 'rgba(215,226,234,0.08)' }}>
+            <span className="text-[11px]" style={{ color: C.ink }}>{a}</span>
+            <span className="text-[11px]" style={{ color: C.mute }}>{b}</span>
+          </div>
+        ))}
+        <span className="self-start rounded-full px-2 py-0.5 text-[10px] uppercase tracking-wider text-white" style={{ background: 'linear-gradient(90deg,#B600A8,#7621B0)' }}>{isEn ? 'To approve' : 'À valider'}</span>
+      </div>
+      <div className="flex-1 flex items-end gap-2 h-[110px]">
+        {bars.map(([h, fr, en], i) => (
+          <div key={fr} className="flex-1 flex flex-col items-center gap-1 h-full justify-end">
+            <div className="w-full rounded-t-md" style={{ height: `${h}%`, background: i === 0 ? 'linear-gradient(#ff9a5c,#B600A8)' : 'rgba(215,226,234,0.18)' }} />
+            <span className="text-[9px] uppercase tracking-wider" style={{ color: C.mute }}>{isEn ? en : fr}</span>
+          </div>
+        ))}
+      </div>
+    </div>
+  )
+}
+
+const MAP: Record<MockKind, () => JSX.Element> = { flow: Flow, chat: Chat, dashboard: Dashboard, rag: Rag, code: Code, wire: Wire, mobile: Mobile, calendar: Calendar, quote: Quote }
 
 const BGS = [
   'linear-gradient(140deg, #18011F 0%, #2a0b3d 55%, #12131a 100%)',

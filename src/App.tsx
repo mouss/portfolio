@@ -9,10 +9,12 @@ import WorkSection from './sections/WorkSection'
 import LumiscaPage from './pages/LumiscaPage'
 import SophiaPage from './pages/SophiaPage'
 import LinkedInPage from './pages/LinkedInPage'
+import DevisPage from './pages/DevisPage'
 import { routePath } from './i18n'
 
 export default function App() {
   const path = routePath()
+  if (path === '/projets/agent-devis') return <DevisPage />
   if (path === '/projets/lumisca') return <LumiscaPage />
   if (path === '/projets/sophia') return <SophiaPage />
   if (path === '/projets/linkedin') return <LinkedInPage />
