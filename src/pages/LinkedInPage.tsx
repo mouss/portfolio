@@ -197,15 +197,6 @@ export default function LinkedInPage() {
           </div>
           <p className="text-center text-xs sm:text-sm font-light text-[#D7E2EA]/50 mt-4">{t("Vidéo de présentation d’Alya.", "Alya presentation video.")}</p>
         </FadeIn>
-
-        <div className="max-w-6xl mx-auto mt-14 sm:mt-20 relative">
-          <div className="absolute inset-x-[5%] top-[10%] bottom-[0%] rounded-full blur-3xl opacity-40 pointer-events-none"
-            style={{ background: 'radial-gradient(circle, rgba(182,0,168,0.5) 0%, rgba(118,33,176,0.3) 45%, transparent 75%)' }} />
-          <FadeIn delay={0.2} className="relative">
-            <Browser src="/li-stats.webp" alt={t("Statistiques et diagnostic de performance LinkedIn par l’agent", "LinkedIn analytics and performance assessment by the agent")} />
-          </FadeIn>
-          <p className="relative text-center text-xs sm:text-sm font-light text-[#D7E2EA]/50 mt-4">{t("Statistiques & diagnostic : l’agent lit les performances réelles et en tire une synthèse, sans prédiction inventée.", "Analytics & assessment: the agent reads real performance data and summarises it, with no made-up predictions.")}</p>
-        </div>
       </section>
 
       {/* Problème */}
