@@ -3,6 +3,7 @@ import { useRef, useState } from 'react'
 import FadeIn from '../components/FadeIn'
 import { LiveProjectButton } from '../components/Buttons'
 import { MockPanel } from '../components/Visuals'
+import { ProjectArt, hasArt } from '../components/ProjectArt'
 import { PROJECTS, type Project } from '../data'
 import { t, link } from '../i18n'
 
@@ -10,6 +11,7 @@ const R = 'rounded-[28px] sm:rounded-[40px] md:rounded-[50px]'
 
 function Visual({ p, i, className, style }: { p: Project; i: 0 | 1 | 2; className: string; style?: React.CSSProperties }) {
   const [failed, setFailed] = useState(false)
+  if (hasArt(p.link, i)) return <ProjectArt link={p.link!} i={i} className={`${className} w-full`} style={style} />
   if (p.images && !failed && p.zoomLeft && i < 2)
     return (
       <div className={`${className} relative overflow-hidden w-full bg-white`} style={style}>
@@ -71,7 +73,7 @@ function Card({ p, index, total, progress }: { p: Project; index: number; total:
 
         <div className="flex gap-3 sm:gap-4">
           <div className="hidden sm:flex w-[40%] flex-col gap-3 sm:gap-4">
-            <Visual p={p} i={0} className={R} style={{ height: 'clamp(100px, 10vw, 150px)' }} />
+            <Visual p={p} i={0} className={R} style={{ height: 'clamp(120px, 11vw, 160px)' }} />
             <Visual p={p} i={1} className={R} style={{ height: 'clamp(120px, 13vw, 200px)' }} />
           </div>
           <div className="w-full sm:w-[60%] relative h-[190px] sm:h-auto">
