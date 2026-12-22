@@ -128,6 +128,21 @@ export default function LinkedInPage() {
           ))}
         </FadeIn>
 
+        <FadeIn delay={0.2} className="max-w-5xl mx-auto mt-14 sm:mt-20">
+          <div className="relative w-full overflow-hidden rounded-[20px] sm:rounded-[28px] border border-[#D7E2EA]/15 bg-black shadow-[0_30px_60px_rgba(0,0,0,0.6)]" style={{ aspectRatio: '16 / 9' }}>
+            <iframe
+              className="absolute inset-0 w-full h-full"
+              src="https://www.youtube-nocookie.com/embed/Bvp_cfC4b0Q?rel=0"
+              title={t("Vidéo de présentation d’Alya, l’agent LinkedIn IA", "Alya, the AI LinkedIn agent: presentation video")}
+              loading="lazy"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              referrerPolicy="strict-origin-when-cross-origin"
+              allowFullScreen
+            />
+          </div>
+          <p className="text-center text-xs sm:text-sm font-light text-[#D7E2EA]/50 mt-4">{t("Vidéo de présentation d’Alya.", "Alya presentation video.")}</p>
+        </FadeIn>
+
         <div className="max-w-6xl mx-auto mt-14 sm:mt-20 relative">
           <div className="absolute inset-x-[5%] top-[10%] bottom-[0%] rounded-full blur-3xl opacity-40 pointer-events-none"
             style={{ background: 'radial-gradient(circle, rgba(182,0,168,0.5) 0%, rgba(118,33,176,0.3) 45%, transparent 75%)' }} />
