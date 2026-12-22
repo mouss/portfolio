@@ -1,4 +1,5 @@
-import { useEffect, type ReactNode } from 'react'
+import { useEffect, useRef, useState, type ReactNode } from 'react'
+import { AnimatePresence, motion, useInView, useReducedMotion } from 'framer-motion'
 import { ArrowLeft, ArrowRight, Sparkles, MessageSquare, FileText, CalendarDays, Rocket, BarChart3, PenLine, ShieldCheck, LayoutGrid, Bot, FlaskConical, Database, KeyRound, Lock, GitBranch } from 'lucide-react'
 import FadeIn from '../components/FadeIn'
 import ContactSection from '../sections/ContactSection'
@@ -30,6 +31,60 @@ function SectionTitle({ kicker, title, dark = true }: { kicker: string; title: s
       <span className={`uppercase tracking-widest text-xs sm:text-sm font-light ${dark ? 'text-[#D7E2EA]/60' : 'text-[#0C0C0C]/50'}`}>{kicker}</span>
       <h2 className={`font-black uppercase leading-none tracking-tight ${dark ? 'hero-heading' : 'text-[#0C0C0C]'}`} style={{ fontSize: 'clamp(2.2rem, 7vw, 96px)' }}>{title}</h2>
     </FadeIn>
+  )
+}
+
+function TypingDots({ right }: { right: boolean }) {
+  return (
+    <motion.div
+      initial={{ opacity: 0, scale: 0.85 }}
+      animate={{ opacity: 1, scale: 1 }}
+      exit={{ opacity: 0, scale: 0.85, transition: { duration: 0.15 } }}
+      transition={{ duration: 0.25 }}
+      className={`flex ${right ? 'justify-end' : 'justify-start'}`}
+      aria-hidden="true"
+    >
+      <span className="inline-flex items-center gap-1.5 rounded-2xl px-4 py-3.5 bg-white/10 backdrop-blur-sm">
+        {[0, 1, 2].map((d) => (
+          <motion.span key={d} className="block w-2 h-2 rounded-full bg-[#D7E2EA]/70"
+            animate={{ y: [0, -4, 0], opacity: [0.4, 1, 0.4] }}
+            transition={{ duration: 0.9, repeat: Infinity, delay: d * 0.15, ease: 'easeInOut' }} />
+        ))}
+      </span>
+    </motion.div>
+  )
+}
+
+function ChatThread({ messages }: { messages: string[] }) {
+  const ref = useRef<HTMLDivElement>(null)
+  const inView = useInView(ref, { once: true, amount: 0.4 })
+  const reduce = useReducedMotion()
+  const [shown, setShown] = useState(0)
+  const [typing, setTyping] = useState(false)
+
+  useEffect(() => {
+    if (!inView) return
+    if (reduce) { setShown(messages.length); return }
+    if (shown >= messages.length) return
+    const start = setTimeout(() => setTyping(true), shown === 0 ? 300 : 700)
+    const reveal = setTimeout(() => { setTyping(false); setShown((n) => n + 1) }, (shown === 0 ? 300 : 700) + 1300)
+    return () => { clearTimeout(start); clearTimeout(reveal) }
+  }, [inView, shown, reduce, messages.length])
+
+  return (
+    <div ref={ref} className="flex flex-col gap-3 min-h-[15rem]">
+      {messages.slice(0, shown).map((p, i) => (
+        <motion.div key={p} className={`flex ${i % 2 ? 'justify-end' : 'justify-start'}`} aria-hidden="true"
+          initial={reduce ? false : { opacity: 0, y: 10, scale: 0.96, filter: 'blur(4px)' }}
+          animate={{ opacity: 1, y: 0, scale: 1, filter: 'blur(0px)' }}
+          transition={{ duration: 0.45, ease: [0.25, 0.1, 0.25, 1] }}
+          style={{ transformOrigin: i % 2 ? 'right bottom' : 'left bottom' }}>
+          <span className="rounded-2xl px-4 py-2.5 text-sm sm:text-base text-white" style={{ background: i % 2 ? '#1f2a6b' : '#7621B0' }}>{t(`« ${p} »`, `“${p}”`)}</span>
+        </motion.div>
+      ))}
+      <AnimatePresence>{typing && <TypingDots key={`typing-${shown}`} right={shown % 2 === 1} />}</AnimatePresence>
+      <span className="sr-only">{messages.join(' · ')}</span>
+    </div>
   )
 }
 
@@ -166,13 +221,7 @@ export default function LinkedInPage() {
           </div>
           <FadeIn delay={0.15} className="md:pt-24">
             <p className="uppercase tracking-widest text-xs text-[#D7E2EA]/50 mb-4">{t("Il suffit de formuler une demande :", "Just make a request:")}</p>
-            <div className="flex flex-col gap-3">
-              {PROMPTS.map((p, i) => (
-                <div key={p} className={`flex ${i % 2 ? 'justify-end' : 'justify-start'}`}>
-                  <span className="rounded-2xl px-4 py-2.5 text-sm sm:text-base text-white" style={{ background: i % 2 ? '#1f2a6b' : '#7621B0' }}>{t(`« ${p} »`, `“${p}”`)}</span>
-                </div>
-              ))}
-            </div>
+            <ChatThread messages={PROMPTS} />
           </FadeIn>
         </div>
       </section>
