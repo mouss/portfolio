@@ -223,7 +223,7 @@ const lumisca = [
 
 const ART: Record<string, { labels: string[]; parts: (() => ReactNode)[] }> = {
   '/projets/agent-devis': { labels: [t('Mail → devis', 'Email → quote'), t('Mémoire métier', 'Business memory'), t('Brouillon à valider', 'Draft to approve')], parts: devis },
-  '/projets/sophia': { labels: [t('Une simple phrase', 'One sentence'), t('Agents spécialisés', 'Specialised agents'), t('Un agent qui répartit', 'One agent dispatches')], parts: sophia },
+  '/projets/sophia': { labels: ['Sophia', t('Agents spécialisés', 'Specialised agents'), t('Un agent qui répartit', 'One agent dispatches')], parts: sophia },
   '/projets/linkedin': { labels: [t('Demande → actions', 'Request → actions'), t('Validation humaine', 'Human approval'), t('Publier, programmer, mesurer', 'Write, schedule, measure')], parts: linkedin },
   '/projets/lumisca': { labels: [t('Réservation en ligne', 'Online booking'), t('Relance & avis Google', 'Win-back & Google reviews')], parts: lumisca },
 }
@@ -232,8 +232,20 @@ export function hasArt(link: string | undefined, i: number) {
   return !!link && !!ART[link] && i < ART[link].parts.length
 }
 
+const IMAGES: Record<string, (string | undefined)[]> = {
+  '/projets/sophia': ['/sophia-banner.webp'],
+}
+
 export function ProjectArt({ link, i, className, style }: { link: string; i: number; className?: string; style?: CSSProperties }) {
   const a = ART[link]
+  const img = IMAGES[link]?.[i]
+  if (img)
+    return (
+      <div className={`relative overflow-hidden ${className ?? ''}`} style={{ background: '#c3c8d0', ...style }}>
+        <img src={img} alt={t('Sophia, l’assistante IA', 'Sophia, the AI assistant')} loading="lazy" className="absolute inset-0 w-full h-full object-cover" />
+        <span className="absolute left-4 bottom-3 sm:left-5 sm:bottom-4 rounded-full px-3 py-1 uppercase tracking-wider font-medium text-[10px] sm:text-xs text-white" style={{ background: 'rgba(12,12,12,0.55)', backdropFilter: 'blur(4px)' }}>{a.labels[i]}</span>
+      </div>
+    )
   const Part = a.parts[i]
   return <Panel label={a.labels[i]} v={i} className={className} style={style}><Part /></Panel>
 }
