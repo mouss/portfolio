@@ -60,6 +60,12 @@ const RESULTS = [
   { k: '~90 h', t: t("Par an", "Per year"), d: t("Rendues au dirigeant.", "Given back to the owner.") },
 ]
 
+const TIMELINE = [
+  { k: t("Avant Jedha", "Before Jedha"), d: t("Première version en production chez le client.", "First version in production at the client.") },
+  { k: t("Pendant Jedha · sept. à nov. 2026", "During Jedha · Sept to Nov 2026"), d: t("Ajout du RAG sur ses devis et factures.", "RAG added over its quotes and invoices.") },
+  { k: t("Aujourd’hui", "Today"), d: t("Plus de 30 devis par mois, 5 minutes au lieu de 20.", "More than 30 quotes a month, 5 minutes instead of 20.") },
+]
+
 export default function DevisPage() {
   useEffect(() => {
     window.scrollTo(0, 0)
@@ -121,6 +127,17 @@ export default function DevisPage() {
             </FadeIn>
           ))}
         </div>
+
+        <ol aria-label={t("Chronologie du projet", "Project timeline")} className="max-w-6xl mx-auto mt-10 sm:mt-14 grid sm:grid-cols-3 gap-6 sm:gap-5">
+          {TIMELINE.map((s, i) => (
+            <li key={s.k} className="border-t-2 border-[#B600A8] pt-4">
+              <FadeIn delay={0.1 + i * 0.08} className="flex flex-col gap-1.5">
+                <span className="font-medium uppercase text-sm sm:text-base">{s.k}</span>
+                <span className="font-light text-sm sm:text-base leading-relaxed text-[#D7E2EA]/70">{s.d}</span>
+              </FadeIn>
+            </li>
+          ))}
+        </ol>
       </section>
 
       {/* Problème */}

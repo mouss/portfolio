@@ -5,10 +5,10 @@ import { Sphere, Torus, Cube, Capsule } from '../components/Visuals'
 import { t } from '../i18n'
 
 const TEXT_FR =
-  "Pendant plus de dix ans, j'ai conçu des applications métier complexes, dont huit chez Aareon pour les bailleurs sociaux. Après la formation Product Builder IA de Jedha, je vais jusqu'au bout : je cadre le besoin, je conçois l'expérience et je livre des agents IA, des automatisations et des premières versions d'applications qui servent vraiment. Construisons quelque chose d'utile ensemble !"
+  "8 ans chez Aareon, du front-end à l'UX, sur des logiciels métier. En 2026, j'ai créé Lumio Digital et mis en production un agent IA de devis chez un imprimeur, avant même ma formation Product Builder IA chez Jedha. Je l'ai ensuite enrichi d'un RAG sur l'historique de ses devis et factures. Il s'en sert toujours. J'ai aussi lancé seul Lumisca, un SaaS en ligne."
 
 const TEXT_EN =
-  "For more than ten years I designed complex business applications, eight of them at Aareon for social housing providers. Since completing Jedha's AI Product Builder programme, I take projects all the way: I scope the need, design the experience, and ship AI agents, automations and first versions of applications that people actually use. Let's build something useful together!"
+  "Eight years at Aareon, from front-end to UX, building business software. In 2026 I founded Lumio Digital and put an AI quoting agent into production at a print shop, before I even started Jedha's AI Product Builder programme. I then added RAG over its past quotes and invoices. The owner still uses it. I also launched Lumisca, a live SaaS, on my own."
 
 const TEXT = t(TEXT_FR, TEXT_EN)
 

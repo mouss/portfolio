@@ -1,7 +1,7 @@
 import FadeIn from '../components/FadeIn'
 import { t, isEn } from '../i18n'
 
-type Item = { name: string; category: string; desc: string; clients?: string; metrics?: string[] }
+type Item = { name: string; category: string; desc: string; clients?: string; metrics?: string[]; metricsNote?: string }
 
 const ITEMS: Item[] = [
   {
@@ -13,6 +13,7 @@ const ITEMS: Item[] = [
     ),
     clients: t('Utilisée notamment par Habitat Sud Atlantique', 'Used by Habitat Sud Atlantique, among others'),
     metrics: isEn ? ['−60% data-entry time', '3× faster handling', '500+ users'] : ['−60 % de temps de saisie', 'Traitement 3× plus rapide', '+500 utilisateurs'],
+    metricsNote: t('Chiffres communiqués par Aareon sur un site pilote', 'Figures reported by Aareon for a pilot site'),
   },
   {
     name: t('Refonte ERP Next Gen', 'ERP Next Gen redesign'),
@@ -65,6 +66,7 @@ export default function AareonSection() {
                 ))}
               </ul>
             )}
+            {it.metricsNote && <p className="text-[#D7E2EA]/60 font-light text-xs sm:text-sm">{it.metricsNote}</p>}
           </FadeIn>
         ))}
       </div>

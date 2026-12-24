@@ -59,7 +59,7 @@ export function Capsule({ className }: { className?: string }) {
 }
 
 /* ── Mini-maquettes (marquee + cartes projets) ──────────────── */
-export type MockKind = 'flow' | 'chat' | 'dashboard' | 'rag' | 'code' | 'wire' | 'mobile' | 'calendar' | 'quote'
+export type MockKind = 'flow' | 'chat' | 'post' | 'dashboard' | 'rag' | 'code' | 'wire' | 'mobile' | 'calendar' | 'quote'
 
 function Flow() {
   const nodes = [[30, 60], [130, 30], [130, 95], [235, 60], [335, 30], [335, 95]]
@@ -78,12 +78,28 @@ function Flow() {
     </svg>
   )
 }
-function Chat() {
+const QUOTE_CHAT = [
+  t('Prépare le devis pour Martin & Fils', 'Prepare the quote for Martin & Sons'),
+  t("C'est fait : 3 lignes, remise client appliquée. Je l'envoie ?", 'Done: 3 line items, client discount applied. Shall I send it?'),
+  t('Oui, et planifie une relance J+3', 'Yes, and schedule a follow-up in 3 days'),
+]
+const POST_CHAT = [
+  t('Prépare un post sur ma semaine', 'Draft a post about my week'),
+  t('Brouillon prêt. Je le programme jeudi à 9 h ?', 'Draft ready. Shall I schedule it for Thursday at 9 am?'),
+  t('Oui, je valide', 'Yes, approved'),
+]
+function QuoteChat() {
+  return <Chat lines={QUOTE_CHAT} />
+}
+function PostChat() {
+  return <Chat lines={POST_CHAT} />
+}
+function Chat({ lines }: { lines: string[] }) {
   return (
     <div className="flex flex-col gap-2 w-full px-2">
-      <div className="self-end rounded-2xl rounded-br-sm px-3 py-2 text-[11px] text-white" style={{ background: '#7621B0' }}>{t('Prépare le devis pour Martin & Fils', 'Prepare the quote for Martin & Sons')}</div>
-      <div className="self-start rounded-2xl rounded-bl-sm px-3 py-2 text-[11px] max-w-[80%]" style={{ background: 'rgba(215,226,234,0.1)', color: C.ink }}>{t("C'est fait : 3 lignes, remise client appliquée. Je l'envoie ?", 'Done: 3 line items, client discount applied. Shall I send it?')}</div>
-      <div className="self-end rounded-2xl rounded-br-sm px-3 py-2 text-[11px] text-white" style={{ background: '#7621B0' }}>{t('Oui, et planifie une relance J+3', 'Yes, and schedule a follow-up in 3 days')}</div>
+      <div className="self-end rounded-2xl rounded-br-sm px-3 py-2 text-[11px] text-white" style={{ background: '#7621B0' }}>{lines[0]}</div>
+      <div className="self-start rounded-2xl rounded-bl-sm px-3 py-2 text-[11px] max-w-[80%]" style={{ background: 'rgba(215,226,234,0.1)', color: C.ink }}>{lines[1]}</div>
+      <div className="self-end rounded-2xl rounded-br-sm px-3 py-2 text-[11px] text-white" style={{ background: '#7621B0' }}>{lines[2]}</div>
     </div>
   )
 }
@@ -198,7 +214,7 @@ function Quote() {
   )
 }
 
-const MAP: Record<MockKind, () => JSX.Element> = { flow: Flow, chat: Chat, dashboard: Dashboard, rag: Rag, code: Code, wire: Wire, mobile: Mobile, calendar: Calendar, quote: Quote }
+const MAP: Record<MockKind, () => JSX.Element> = { flow: Flow, chat: QuoteChat, post: PostChat, dashboard: Dashboard, rag: Rag, code: Code, wire: Wire, mobile: Mobile, calendar: Calendar, quote: Quote }
 
 const BGS = [
   'linear-gradient(140deg, #18011F 0%, #2a0b3d 55%, #12131a 100%)',

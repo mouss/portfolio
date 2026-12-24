@@ -13,7 +13,7 @@ const TILES: { kind: MockKind; label: string; sub: string }[] = [
   { kind: 'mobile', label: t("Borne Locataire", "Tenant kiosk"), sub: t("Accessibilité", "Accessibility") },
   { kind: 'flow', label: t("Agent Email", "Email Agent"), sub: t("Tri et réponses", "Sorting and replies") },
   { kind: 'rag', label: t("Statistiques LinkedIn", "LinkedIn analytics"), sub: t("Diagnostic par l’agent", "Insights from the agent") },
-  { kind: 'chat', label: t("Agent LinkedIn", "LinkedIn Agent"), sub: t("Copilote marketing", "Marketing copilot") },
+  { kind: 'post', label: t("Agent LinkedIn", "LinkedIn Agent"), sub: t("Copilote marketing", "Marketing copilot") },
   { kind: 'rag', label: t("Base de connaissances", "Knowledge base"), sub: t("FAQ · process · offres", "FAQ · processes · offers") },
   { kind: 'wire', label: t("Design System", "Design System"), sub: t("Tokens & composants", "Tokens & components") },
   { kind: 'code', label: t("Première version", "First version"), sub: t("En quelques jours", "In a few days") },

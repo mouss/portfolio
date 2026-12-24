@@ -40,7 +40,7 @@ export default function HeroSection() {
             <span className="hidden sm:inline">{t(`Île-de-France · ${AVAILABILITY.fr}`, `Paris area · ${AVAILABILITY.en}`)}</span>
           </span>
           <p className="text-[#D7E2EA] font-light uppercase tracking-wide leading-snug max-w-[190px] sm:max-w-[260px] md:max-w-[340px]" style={{ fontSize: 'clamp(0.7rem, 1.25vw, 1.3rem)' }}>
-            {t("Product builder IA. 10 ans d'applications métier. J'automatise les tâches répétitives des PME avec des agents IA et des workflows n8n fiables.", "AI product builder. 10 years of business software. I automate SMEs' repetitive work with reliable AI agents and n8n workflows.")}
+            {t("Product builder IA. 10 ans d'applications métier. Je conçois et mets en production des agents IA et des SaaS, du cadrage au déploiement. Dernier exemple : un agent qui fait passer un devis de 20 à 5 minutes chez un imprimeur.", "AI product builder. 10 years of business software. I design and ship AI agents and SaaS products, from scoping to deployment. Latest example: an agent that cuts a print shop's quoting time from 20 to 5 minutes.")}
           </p>
         </FadeIn>
         <FadeIn delay={0.5} y={20} className="flex flex-col sm:flex-row items-end sm:items-center gap-3">
