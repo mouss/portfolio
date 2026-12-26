@@ -5,10 +5,10 @@ import { Sphere, Torus, Cube, Capsule } from '../components/Visuals'
 import { t } from '../i18n'
 
 const TEXT_FR =
-  "8 ans chez Aareon, du front-end à l'UX, sur des logiciels métier. En 2026, j'ai créé Lumio Digital et mis en production un agent IA de devis chez un imprimeur, avant même ma formation Product Builder IA chez Jedha. Je l'ai ensuite enrichi d'un RAG sur l'historique de ses devis et factures. Il s'en sert toujours. J'ai aussi lancé seul Lumisca, un SaaS en ligne."
+  "8 ans chez Aareon, du front-end à l'UX, sur des logiciels métier. À côté de ma formation, j'ai mis en production un agent IA avec RAG chez un imprimeur, qui s'en sert toujours. J'ai aussi lancé seul Lumisca, un SaaS en ligne."
 
 const TEXT_EN =
-  "Eight years at Aareon, from front-end to UX, building business software. In 2026 I founded Lumio Digital and put an AI quoting agent into production at a print shop, before I even started Jedha's AI Product Builder programme. I then added RAG over its past quotes and invoices. The owner still uses it. I also launched Lumisca, a live SaaS, on my own."
+  "Eight years at Aareon, from front-end to UX, building business software. Alongside my training, I put an AI agent with RAG into production at a print shop that still uses it. I also launched Lumisca, a live SaaS, on my own."
 
 const TEXT = t(TEXT_FR, TEXT_EN)
 
