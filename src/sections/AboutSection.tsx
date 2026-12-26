@@ -5,10 +5,10 @@ import { Sphere, Torus, Cube, Capsule } from '../components/Visuals'
 import { t } from '../i18n'
 
 const TEXT_FR =
-  "8 ans chez Aareon, du front-end à l'UX, sur des logiciels métier. À côté de ma formation, j'ai mis en production un agent IA avec RAG chez un imprimeur, qui s'en sert toujours. J'ai aussi lancé seul Lumisca, un SaaS en ligne."
+  "8 ans chez Aareon, du front-end à l'UX, sur des logiciels métier. À côté de ma formation, j'ai conçu un agent IA avec RAG pour un imprimeur, qui est en production. J'ai aussi lancé seul Lumisca, un SaaS en ligne."
 
 const TEXT_EN =
-  "Eight years at Aareon, from front-end to UX, building business software. Alongside my training, I put an AI agent with RAG into production at a print shop that still uses it. I also launched Lumisca, a live SaaS, on my own."
+  "Eight years at Aareon, from front-end to UX, building business software. Alongside my training, I built an AI agent with RAG for a print shop, now in production. I also launched Lumisca, a live SaaS, on my own."
 
 const TEXT = t(TEXT_FR, TEXT_EN)
 
