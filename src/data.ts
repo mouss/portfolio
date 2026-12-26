@@ -81,7 +81,7 @@ const SERVICES_FR = [
   { name: 'Agents IA & RAG', desc: "Des assistants IA branchés sur les outils de l'entreprise, capables de répondre à partir de ses propres documents (RAG), avec validation humaine sur les actions sensibles, et testés jusqu'à l'usage réel." },
   { name: 'Automatisation & intégration n8n', desc: "Des tâches répétitives qui s'enchaînent toutes seules entre Gmail, l'agenda, les tableurs et les outils métier (n8n, API, webhooks), avec gestion des erreurs et une alerte en cas de problème." },
   { name: 'Prototypes & premières versions', desc: "Du prototype cliquable à une première version qui fonctionne (MVP), en quelques jours, pour tester une idée auprès de vrais utilisateurs." },
-  { name: 'UX/UI & Design System', desc: "10 ans de conception d'applications métier : des parcours clairs, des interfaces accessibles, des design systems qui tiennent." },
+  { name: 'UX/UI & Design System', desc: "Plus de 10 ans de conception d'applications métier : des parcours clairs, des interfaces accessibles, des design systems qui tiennent." },
 ]
 
 const SERVICES_EN = [
@@ -89,7 +89,7 @@ const SERVICES_EN = [
   { name: 'AI agents & RAG', desc: "AI assistants connected to the company's tools, able to answer from its own documents (RAG), with human approval on sensitive actions, and tested until they hold up in real use." },
   { name: 'Automation & n8n integration', desc: "Repetitive tasks that run on their own across Gmail, calendars, spreadsheets and business tools (n8n, APIs, webhooks), with error handling and an alert when something goes wrong." },
   { name: 'Prototypes & first versions', desc: "From a clickable prototype to a first working version (MVP) in a few days, to test an idea with real users." },
-  { name: 'UX/UI & Design Systems', desc: "10 years designing business applications: clear user journeys, accessible interfaces, design systems that last." },
+  { name: 'UX/UI & Design Systems', desc: "10+ years designing business applications: clear user journeys, accessible interfaces, design systems that last." },
 ]
 
 export const SERVICES = isEn ? SERVICES_EN : SERVICES_FR

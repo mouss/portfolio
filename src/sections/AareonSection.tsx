@@ -44,8 +44,8 @@ export default function AareonSection() {
         <FadeIn delay={0.1}>
           <p className="text-[#D7E2EA] font-light text-center leading-relaxed max-w-[720px]" style={{ fontSize: 'clamp(1rem, 1.8vw, 1.3rem)' }}>
             {t(
-              "8 ans chez Aareon, du développement front-end à l'UX, sur les logiciels des bailleurs sociaux. C'est là que j'ai appris à concevoir pour des utilisateurs non techniques, avec de vraies contraintes métier.",
-              'Eight years at Aareon, from front-end development to UX, building software for social housing providers. That is where I learned to design for non-technical users under real business constraints.',
+              "Chez Aareon, je suis passé du développement front-end à l'UX, sur les logiciels des bailleurs sociaux. C'est là que j'ai appris à concevoir pour des utilisateurs non techniques, avec de vraies contraintes métier.",
+              'At Aareon I moved from front-end development to UX, building software for social housing providers. That is where I learned to design for non-technical users under real business constraints.',
             )}
           </p>
         </FadeIn>

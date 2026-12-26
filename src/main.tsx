@@ -7,7 +7,7 @@ import { isEn } from './i18n'
 if (isEn) {
   document.documentElement.lang = 'en'
   document.title = 'Moussa Diallo -- AI Product Builder'
-  document.querySelector('meta[name="description"]')?.setAttribute('content', 'Moussa Diallo, AI Product Builder. 10 years of UX/UI design for business applications; today I design and ship AI agents, automations and MVPs.')
+  document.querySelector('meta[name="description"]')?.setAttribute('content', 'Moussa Diallo, AI Product Builder. 10+ years of UX/UI design for business applications; today I design and ship AI agents, automations and MVPs.')
 }
 
 createRoot(document.getElementById('root')!).render(
